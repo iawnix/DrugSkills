@@ -41,22 +41,6 @@
     },
     {
       "stage": 4,
-      "name": "md-simulation",
-      "path": "skills/md-simulation/SKILL.md",
-      "script": "skills/md-simulation/scripts/md_tool.py",
-      "mcp_uri": "cadd://skills/md-simulation",
-      "tools": ["prepare_md_system", "submit_md_pipeline", "analyze_md_output"]
-    },
-    {
-      "stage": 5,
-      "name": "mmgbsa-mechanism",
-      "path": "skills/mmgbsa-mechanism/SKILL.md",
-      "script": "skills/mmgbsa-mechanism/scripts/mmgbsa_tool.py",
-      "mcp_uri": "cadd://skills/mmgbsa-mechanism",
-      "tools": ["submit_dual_mmgbsa", "analyze_md_output", "evaluate_ternary_mechanism"]
-    },
-    {
-      "stage": 6,
       "name": "hitopo",
       "path": "skills/hitopo/SKILL.md",
       "script": "skills/hitopo/scripts/hitopo_tool.py",
@@ -69,6 +53,22 @@
         "skills/hitopo/references/attribution.md"
       ],
       "tools": ["status", "infer", "remote-status"]
+    },
+    {
+      "stage": 5,
+      "name": "md-simulation",
+      "path": "skills/md-simulation/SKILL.md",
+      "script": "skills/md-simulation/scripts/md_tool.py",
+      "mcp_uri": "cadd://skills/md-simulation",
+      "tools": ["prepare_md_system", "submit_md_pipeline", "analyze_md_output"]
+    },
+    {
+      "stage": 6,
+      "name": "mmgbsa-mechanism",
+      "path": "skills/mmgbsa-mechanism/SKILL.md",
+      "script": "skills/mmgbsa-mechanism/scripts/mmgbsa_tool.py",
+      "mcp_uri": "cadd://skills/mmgbsa-mechanism",
+      "tools": ["submit_dual_mmgbsa", "analyze_md_output", "evaluate_ternary_mechanism"]
     },
     {
       "stage": 7,
