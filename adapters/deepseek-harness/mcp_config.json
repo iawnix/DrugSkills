@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "cadd-agent-kit": {
+      "transport": "stdio",
+      "command": "python3",
+      "args": ["-m", "cadd_kit.mcp_server"],
+      "env": {
+        "PYTHONPATH": "/path/to/DrugSkills/src",
+        "CADD_KIT_PROFILES_DIR": "/path/to/DrugSkills/configs/profiles"
+      }
+    }
+  },
+  "skillResources": [
+    "cadd://skills/structure-prep",
+    "cadd://skills/mollib-curation",
+    "cadd://skills/hierarchical-docking",
+    "cadd://skills/md-simulation",
+    "cadd://skills/mmgbsa-mechanism",
+    "cadd://skills/hitopo",
+    "cadd://skills/retro-t5",
+    "cadd://skills/cluster-dispatch"
+  ]
+}

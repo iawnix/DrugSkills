@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cadd-agent-kit": {
+      "command": "python3",
+      "args": ["-m", "cadd_kit.mcp_server"],
+      "env": {
+        "PYTHONPATH": "/path/to/DrugSkills/src",
+        "CADD_KIT_PROFILES_DIR": "/path/to/DrugSkills/configs/profiles"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "cadd-agent-kit",
+  "version": "0.1.0",
+  "description": "Harness-agnostic CADD MCP tools and Agent Skills for PDB auditing, AlphaFold3/Boltz modeling, ultra-large library curation, and multi-backend hierarchical docking.",
+  "skills": [
+    "../../skills/structure-prep",
+    "../../skills/mollib-curation",
+    "../../skills/hierarchical-docking",
+    "../../skills/md-simulation",
+    "../../skills/mmgbsa-mechanism",
+    "../../skills/hitopo",
+    "../../skills/retro-t5",
+    "../../skills/cluster-dispatch"
+  ],
+  "mcpServers": "./mcp_config.json"
+}

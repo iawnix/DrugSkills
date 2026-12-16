@@ -1,0 +1,3 @@
+interface:
+  display_name: "HITopo 项目助手"
+  short_description: "HITopo 分层图、模型开发、实验复现、推理部署与残基归因"

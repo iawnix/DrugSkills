@@ -1,0 +1,10 @@
+# Append to ~/.codex/config.toml (or project .codex/config.toml)
+# Also symlink skills/* into ~/.agents/skills/ or <project>/.agents/skills/
+
+[mcp_servers.cadd_agent_kit]
+command = "python3"
+args = ["-m", "cadd_kit.mcp_server"]
+
+[mcp_servers.cadd_agent_kit.env]
+PYTHONPATH = "/path/to/DrugSkills/src"
+CADD_KIT_PROFILES_DIR = "/path/to/DrugSkills/configs/profiles"

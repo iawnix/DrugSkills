@@ -1,0 +1,28 @@
+name: ssh_hpc_docking
+description: Template SSH->PBS profile for remote molecular docking (Vina, GNINA, Smina, Glide) with self-contained rsync input staging and GPU UUID auto-binding.
+scheduler: ssh
+resources:
+  nodes: 1
+  ncpus: 16
+  ngpus: 1
+  mem: "32gb"
+  walltime: "24:00:00"
+  queue: gpuq
+ssh:
+  host: "hpc.example.edu"
+  remote_workdir: "~/cadd_agent_runs"
+  remote_scheduler: pbs
+  extra_ssh_args:
+    - "-o"
+    - "BatchMode=yes"
+setup_commands: []
+scratch_dir: "/scratch/$USER"
+fallback_scratch_dir: "/tmp/${USER}_scratch"
+stage_to_scratch: true
+auto_select_gpu_uuid: true
+tool_paths:
+  vina: vina
+  gnina: gnina
+  smina: smina
+  glide: glide
+  ligprep: ligprep

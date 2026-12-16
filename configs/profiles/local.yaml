@@ -1,0 +1,26 @@
+name: local
+description: Local workstation execution using background subprocesses (CPU/GPU).
+scheduler: local
+resources:
+  ncpus: 4
+  ngpus: 0
+  mem: "16GB"
+  walltime: "12:00:00"
+stage_to_scratch: false
+env: {}
+tool_paths:
+  obabel: obabel
+  vina: vina
+  smina: smina
+  gnina: gnina
+  glide: glide
+  ligprep: ligprep
+  alphafold3: python3 run_alphafold.py
+  boltz: boltz
+  colabfold: colabfold_batch
+  pmemd_cuda: pmemd.cuda
+  tleap: tleap
+  cpptraj: cpptraj
+  mmpbsa: MMPBSA.py
+  mmpbsa_mpi: MMPBSA.py.MPI
+  g16: g16

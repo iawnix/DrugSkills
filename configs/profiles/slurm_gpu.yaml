@@ -1,0 +1,35 @@
+name: slurm_gpu
+description: Generic Slurm HPC GPU/CPU cluster profile for AlphaFold3, Boltz, GNINA, Vina, or Glide.
+scheduler: slurm
+resources:
+  nodes: 1
+  ncpus: 16
+  ngpus: 1
+  mem: "64GB"
+  walltime: "24:00:00"
+  partition: gpu
+  account: null
+  extra_directives: []
+modules:
+  - "cuda/12.1"
+conda_env: cadd
+setup_commands: []
+scratch_dir: "$TMPDIR"
+stage_to_scratch: false
+env:
+  OMP_NUM_THREADS: "8"
+tool_paths:
+  obabel: obabel
+  vina: vina
+  gnina: gnina
+  glide: glide
+  ligprep: ligprep
+  boltz: boltz
+  alphafold3: "apptainer exec --nv alphafold3.sif python /app/alphafold/run_alphafold.py"
+  colabfold: colabfold_batch
+  pmemd_cuda: pmemd.cuda
+  tleap: tleap
+  cpptraj: cpptraj
+  mmpbsa: MMPBSA.py
+  mmpbsa_mpi: MMPBSA.py.MPI
+  g16: g16

@@ -1,0 +1,28 @@
+name: pbs_amber_gpu
+description: Generic PBS Pro GPU profile for AMBER (pmemd.cuda, tleap, cpptraj, MMPBSA.py.MPI) with compute-node scratch staging and GPU UUID auto-binding.
+scheduler: pbs
+resources:
+  nodes: 1
+  ncpus: 4
+  ngpus: 1
+  mem: "32gb"
+  walltime: "72:00:00"
+  queue: gpuq
+  extra_directives:
+    - "#PBS -j oe"
+setup_commands:
+  - "# source /opt/amber/amber.sh"
+scratch_dir: "/scratch/$USER"
+fallback_scratch_dir: "/tmp/${USER}_scratch"
+stage_to_scratch: true
+auto_select_gpu_uuid: true
+tool_paths:
+  pmemd_cuda: pmemd.cuda
+  sander: sander
+  tleap: tleap
+  antechamber: antechamber
+  parmchk2: parmchk2
+  cpptraj: cpptraj
+  mmpbsa: MMPBSA.py
+  mmpbsa_mpi: MMPBSA.py.MPI
+  g16: g16

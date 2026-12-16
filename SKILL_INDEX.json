@@ -1,0 +1,87 @@
+{
+  "name": "DrugSkills",
+  "version": "0.1.0",
+  "self_contained": true,
+  "setup_script": "setup.sh",
+  "conda_env_file": "env/environment.yml",
+  "dockerfile": "env/Dockerfile",
+  "hpc_deploy_script": "env/deploy_to_hpc.sh",
+  "skills": [
+    {
+      "stage": 0,
+      "name": "cluster-dispatch",
+      "path": "skills/cluster-dispatch/SKILL.md",
+      "script": "skills/cluster-dispatch/scripts/cluster_tool.py",
+      "mcp_uri": "cadd://skills/cluster-dispatch",
+      "tools": ["detect_environment", "probe_cluster", "list_cluster_profiles", "register_cluster_profile", "list_jobs", "check_job_status", "cancel_job", "fetch_job_outputs"]
+    },
+    {
+      "stage": 1,
+      "name": "structure-prep",
+      "path": "skills/structure-prep/SKILL.md",
+      "script": "skills/structure-prep/scripts/structure_tool.py",
+      "mcp_uri": "cadd://skills/structure-prep",
+      "tools": ["fetch_pdb", "audit_structure", "extract_pocket_box", "prepare_receptor", "submit_structure_prediction"]
+    },
+    {
+      "stage": 2,
+      "name": "mollib-curation",
+      "path": "skills/mollib-curation/SKILL.md",
+      "script": "skills/mollib-curation/scripts/mollib_tool.py",
+      "mcp_uri": "cadd://skills/mollib-curation",
+      "tools": ["inspect_library", "curate_library", "shard_library", "prepare_ligands_3d"]
+    },
+    {
+      "stage": 3,
+      "name": "hierarchical-docking",
+      "path": "skills/hierarchical-docking/SKILL.md",
+      "script": "skills/hierarchical-docking/scripts/docking_tool.py",
+      "mcp_uri": "cadd://skills/hierarchical-docking",
+      "tools": ["submit_docking_batch", "evaluate_redocking_rmsd", "aggregate_screening_funnel", "select_diverse_candidates"]
+    },
+    {
+      "stage": 4,
+      "name": "md-simulation",
+      "path": "skills/md-simulation/SKILL.md",
+      "script": "skills/md-simulation/scripts/md_tool.py",
+      "mcp_uri": "cadd://skills/md-simulation",
+      "tools": ["prepare_md_system", "submit_md_pipeline", "analyze_md_output"]
+    },
+    {
+      "stage": 5,
+      "name": "mmgbsa-mechanism",
+      "path": "skills/mmgbsa-mechanism/SKILL.md",
+      "script": "skills/mmgbsa-mechanism/scripts/mmgbsa_tool.py",
+      "mcp_uri": "cadd://skills/mmgbsa-mechanism",
+      "tools": ["submit_dual_mmgbsa", "analyze_md_output", "evaluate_ternary_mechanism"]
+    },
+    {
+      "stage": 6,
+      "name": "hitopo",
+      "path": "skills/hitopo/SKILL.md",
+      "script": "skills/hitopo/scripts/hitopo_tool.py",
+      "mcp_uri": "cadd://skills/hitopo",
+      "source_repo": "hpc.example.edu:/path/to/HITopo",
+      "references": [
+        "skills/hitopo/references/graph-model.md",
+        "skills/hitopo/references/workflows.md",
+        "skills/hitopo/references/deployment.md",
+        "skills/hitopo/references/attribution.md"
+      ],
+      "tools": ["status", "infer", "remote-status"]
+    },
+    {
+      "stage": 7,
+      "name": "retro-t5",
+      "path": "skills/retro-t5/SKILL.md",
+      "script": "skills/retro-t5/scripts/retro_t5_tool.py",
+      "mcp_uri": "cadd://skills/retro-t5",
+      "source_repo": "hpc.example.edu:/path/to/retro_t5",
+      "default_service_url": "http://127.0.0.1:9007",
+      "references": [
+        "skills/retro-t5/references/http-api.md"
+      ],
+      "tools": ["health", "remote-health", "predict", "cancel-predict", "create-plan", "get-plan", "cancel-plan", "continue-plan", "molecules"]
+    }
+  ]
+}

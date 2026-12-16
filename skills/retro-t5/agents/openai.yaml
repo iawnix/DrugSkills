@@ -1,0 +1,4 @@
+interface:
+  display_name: "Retro T5 逆合成"
+  short_description: "使用 Retro T5 预测反应前体、规划多步路线并检查分子信息"
+  default_prompt: "使用 $retro-t5 为指定目标 SMILES 预测前体，并根据我的库存规划多步路线。"

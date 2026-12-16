@@ -1,0 +1,27 @@
+name: ssh_hpc_af3
+description: Template SSH->PBS profile for remote AlphaFold 3 complex modeling with isolated environment activation and GPU UUID auto-binding.
+scheduler: ssh
+resources:
+  nodes: 1
+  ncpus: 16
+  ngpus: 1
+  mem: "64gb"
+  walltime: "24:00:00"
+  queue: gpuq
+ssh:
+  host: "hpc.example.edu"
+  remote_workdir: "~/cadd_agent_runs"
+  remote_scheduler: pbs
+  extra_ssh_args:
+    - "-o"
+    - "BatchMode=yes"
+setup_commands:
+  - "# source /opt/alphafold3/activate_alphafold3.sh"
+env:
+  AF3_MODEL_DIR: "/opt/alphafold3/models"
+  AF3_DB_DIR: "/opt/alphafold3/dbs"
+stage_to_scratch: false
+auto_select_gpu_uuid: true
+tool_paths:
+  alphafold3: "python3 /opt/alphafold3/run_alphafold.py"
+  jackhmmer: jackhmmer

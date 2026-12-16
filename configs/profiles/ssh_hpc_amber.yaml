@@ -1,0 +1,32 @@
+name: ssh_hpc_amber
+description: Template SSH->PBS profile for remote AMBER GPU MD & Dual MM-GBSA (MMPBSA.py.MPI) with GPU UUID auto-binding.
+scheduler: ssh
+resources:
+  nodes: 1
+  ncpus: 4
+  ngpus: 1
+  mem: "32gb"
+  walltime: "72:00:00"
+  queue: gpuq
+ssh:
+  host: "hpc.example.edu"
+  remote_workdir: "~/cadd_agent_runs"
+  remote_scheduler: pbs
+  extra_ssh_args:
+    - "-o"
+    - "BatchMode=yes"
+setup_commands:
+  - "# source /opt/amber/amber.sh"
+scratch_dir: "/scratch/$USER"
+fallback_scratch_dir: "/tmp/${USER}_scratch"
+stage_to_scratch: true
+auto_select_gpu_uuid: true
+tool_paths:
+  pmemd_cuda: pmemd.cuda
+  sander: sander
+  tleap: tleap
+  antechamber: antechamber
+  parmchk2: parmchk2
+  cpptraj: cpptraj
+  mmpbsa: MMPBSA.py
+  mmpbsa_mpi: MMPBSA.py.MPI

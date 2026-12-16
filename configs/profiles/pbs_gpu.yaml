@@ -1,0 +1,31 @@
+name: pbs_gpu
+description: Generic PBS Pro HPC profile for Glide, AutoDock Vina, GNINA, and AlphaFold/Boltz with compute-node scratch staging and GPU UUID auto-binding.
+scheduler: pbs
+resources:
+  nodes: 1
+  ncpus: 16
+  ngpus: 1
+  mem: "64gb"
+  walltime: "48:00:00"
+  queue: gpuq
+  extra_directives:
+    - "#PBS -j oe"
+modules:
+  - "cuda/12.1"
+setup_commands:
+  - "# export SCHRODINGER=/opt/schrodinger/current"
+  - "# export PATH=${SCHRODINGER}:${SCHRODINGER}/utilities:${PATH}"
+scratch_dir: "/scratch/$USER"
+fallback_scratch_dir: "/tmp/${USER}_scratch"
+stage_to_scratch: true
+auto_select_gpu_uuid: true
+tool_paths:
+  glide: glide
+  ligprep: ligprep
+  obabel: obabel
+  vina: vina
+  smina: smina
+  gnina: gnina
+  boltz: boltz
+  alphafold3: "singularity exec --nv /opt/containers/alphafold3.sif python /app/alphafold/run_alphafold.py"
+  colabfold: colabfold_batch
